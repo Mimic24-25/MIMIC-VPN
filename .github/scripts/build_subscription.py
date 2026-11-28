@@ -7,6 +7,7 @@ Private Wepogp subscription URLs are read only from GitHub Secrets.
 import base64
 import concurrent.futures
 import json
+import math
 import subprocess
 import tempfile
 import shutil
@@ -699,7 +700,7 @@ def endpoint_latency_ms(uri):
                     ["curl", "-4", "-sS", "--request", "GET",
                      "--socks5-hostname", f"127.0.0.1:{socks_port}",
                      "--connect-timeout", "7", "--max-time", "7",
-                     "--output", os.devnull, "--write-out", "%{time_total} %{http_code}\\n",
+                     "--output", os.devnull, "--write-out", "%{time_total} %{http_code}\n",
                      url, url],
                     capture_output=True, text=True, timeout=16)
                 if result.returncode != 0:
@@ -949,7 +950,7 @@ def main():
     best_uris = set(best_by_country.values())
     ordered_entries = [
         (country, best_by_country[country], True)
-        for country in winner_countries
+        for country in winner_countries if country in best_by_country
     ]
     ordered_entries.extend(
         (country, uri, False)
