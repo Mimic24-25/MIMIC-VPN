@@ -676,6 +676,11 @@ def endpoint_latency_ms(uri):
         with socket.socket() as sock:
             sock.bind(("127.0.0.1", 0))
             socks_port = sock.getsockname()[1]
+        # xray_outbound() uses a default SOCKS port. Override it with the
+        # ephemeral port used by curl; otherwise curl probes an empty port.
+        if not config.get("inbounds"):
+            return float("inf")
+        config["inbounds"][0]["port"] = socks_port
         with tempfile.TemporaryDirectory(prefix="mimic-xray-rank-") as temp:
             config_path = Path(temp) / "config.json"
             config_path.write_text(json.dumps(config), encoding="utf-8")
