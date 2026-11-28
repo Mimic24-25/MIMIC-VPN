@@ -7,6 +7,7 @@ Private Wepogp subscription URLs are read only from GitHub Secrets.
 import base64
 import concurrent.futures
 import json
+import math
 import subprocess
 import tempfile
 import shutil
@@ -662,17 +663,19 @@ def filter_reachable(entries):
 
 
 def endpoint_latency_ms(uri):
-    """Measure HTTPS GET response latency through the tested Xray VPN tunnel."""
+    """Measure HAPP-compatible GET latency through the tested Xray VPN tunnel."""
     xray = os.environ.get("XRAY_BIN", "xray")
     if not shutil.which(xray):
         return float("inf")
     try:
         enforce_transport_security(uri)
         config = xray_outbound(uri)
+        # Match HAPP's ping setting: disable mux and issue two GET requests
+        # through one proxy session, keeping the faster successful result.
+        config["outbounds"][0]["mux"] = {"enabled": False}
         with socket.socket() as sock:
             sock.bind(("127.0.0.1", 0))
             socks_port = sock.getsockname()[1]
-        config["inbounds"][0]["port"] = socks_port
         with tempfile.TemporaryDirectory(prefix="mimic-xray-rank-") as temp:
             config_path = Path(temp) / "config.json"
             config_path.write_text(json.dumps(config), encoding="utf-8")
@@ -691,20 +694,33 @@ def endpoint_latency_ms(uri):
                 else:
                     return float("inf")
 
-                started = time.perf_counter()
-                result = subprocess.run(
-                    ["curl", "-4", "-fsS", "--request", "GET",
-                     "--socks5-hostname", f"127.0.0.1:{socks_port}",
-                     "--connect-timeout", "5", "--max-time", "8",
-                     "https://api.ipify.org"],
-                    capture_output=True, text=True, timeout=10)
-                if result.returncode != 0:
+                url = "https://www.gstatic.com/generate_204"
+                samples = []
+                # Separate curl processes force independent HTTP/TLS requests,
+                # while the same Xray instance keeps its DNS cache warm.
+                for _ in range(2):
+                    result = subprocess.run(
+                        ["curl", "-4", "-sS", "--request", "GET",
+                         "--socks5-hostname", f"127.0.0.1:{socks_port}",
+                         "--connect-timeout", "7", "--max-time", "7",
+                         "--output", os.devnull, "--write-out", "%{time_total} %{http_code}",
+                         url],
+                        capture_output=True, text=True, timeout=9)
+                    if result.returncode != 0:
+                        continue
+                    parts = result.stdout.strip().split()
+                    if len(parts) != 2 or parts[1] != "204":
+                        continue
+                    try:
+                        seconds = float(parts[0])
+                    except ValueError:
+                        continue
+                    if seconds >= 0:
+                        samples.append(seconds)
+                if not samples:
                     return float("inf")
-                import ipaddress
-                ip = ipaddress.ip_address(result.stdout.strip())
-                if ip.version != 4 or not ip.is_global:
-                    return float("inf")
-                return (time.perf_counter() - started) * 1000.0
+                # HAPP displays the better successful result of two GET probes.
+                return min(samples) * 1000.0
             finally:
                 proc.terminate()
                 try:
@@ -714,7 +730,6 @@ def endpoint_latency_ms(uri):
                     proc.wait(timeout=2)
     except Exception:
         return float("inf")
-
 
 def country_from_tag(uri):
     try:
@@ -922,15 +937,21 @@ def main():
     best_by_country = {}
     for country in winner_countries:
         candidates = [uri for item_country, uri in entries if item_country == country]
-        best_by_country[country] = min(
-            candidates,
-            key=lambda uri: (latency_ms.get(uri, float("inf")), canonical(uri))
-        )
+        # Never label a server as "best" when HAPP-compatible ping failed.
+        measured_candidates = [
+            uri for uri in candidates
+            if math.isfinite(latency_ms.get(uri, float("inf")))
+        ]
+        if measured_candidates:
+            best_by_country[country] = min(
+                measured_candidates,
+                key=lambda uri: (latency_ms[uri], canonical(uri))
+            )
 
     best_uris = set(best_by_country.values())
     ordered_entries = [
         (country, best_by_country[country], True)
-        for country in winner_countries
+        for country in winner_countries if country in best_by_country
     ]
     ordered_entries.extend(
         (country, uri, False)
@@ -989,10 +1010,12 @@ def main():
     OUT.write_text("\n".join(output) + "\n", encoding="utf-8")
     print(f"Готово: {len(output)-1} серверов прошли реальный VPN-тест; не прошли тест: {active_failed}; неподдерживаемые форматы/транспорты: {unsupported}; исключено без страны: {skipped}")
     for country in winner_countries:
-        winner = best_by_country[country]
-        measured = latency_ms.get(winner, float("inf"))
-        latency_text = f"{measured:.1f} ms" if measured != float("inf") else "TCP latency unavailable"
-        print(f"Лучший сервер — {country}: {latency_text}")
+        winner = best_by_country.get(country)
+        if winner is None:
+            print(f"Лучший сервер — {country}: не выбран (HAPP GET ping недоступен)")
+            continue
+        measured = latency_ms[winner]
+        print(f"Лучший сервер — {country}: {measured:.1f} ms (HAPP GET)")
     print("Проверка включает запуск Xray, SOCKS-туннель, два последовательных раунда: все 3 независимые HTTPS-проверки должны успешно ответить в каждом раунде и сообщить одинаковый VPN exit IP; IP также сравнивается с прямым IP GitHub runner.")
     print(f"Всего уникальных конфигов: {len(raw_entries)}; прошли геолокацию и отправлены на активный тест: {len(tested_keys)}; без определённой страны: {untested_country}.")
 
