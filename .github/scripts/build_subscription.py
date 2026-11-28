@@ -695,19 +695,20 @@ def endpoint_latency_ms(uri):
                     return float("inf")
 
                 url = "https://www.gstatic.com/generate_204"
-                started = time.perf_counter()
-                result = subprocess.run(
-                    ["curl", "-4", "-sS", "--request", "GET",
-                     "--socks5-hostname", f"127.0.0.1:{socks_port}",
-                     "--connect-timeout", "7", "--max-time", "7",
-                     "--output", os.devnull, "--write-out", "%{time_total} %{http_code}\n",
-                     url, url],
-                    capture_output=True, text=True, timeout=16)
-                if result.returncode != 0:
-                    return float("inf")
                 samples = []
-                for line in result.stdout.splitlines():
-                    parts = line.split()
+                # Separate curl processes force independent HTTP/TLS requests,
+                # while the same Xray instance keeps its DNS cache warm.
+                for _ in range(2):
+                    result = subprocess.run(
+                        ["curl", "-4", "-sS", "--request", "GET",
+                         "--socks5-hostname", f"127.0.0.1:{socks_port}",
+                         "--connect-timeout", "7", "--max-time", "7",
+                         "--output", os.devnull, "--write-out", "%{time_total} %{http_code}",
+                         url],
+                        capture_output=True, text=True, timeout=9)
+                    if result.returncode != 0:
+                        continue
+                    parts = result.stdout.strip().split()
                     if len(parts) != 2 or parts[1] != "204":
                         continue
                     try:
@@ -716,9 +717,9 @@ def endpoint_latency_ms(uri):
                         continue
                     if seconds >= 0:
                         samples.append(seconds)
-                if len(samples) != 2:
+                if not samples:
                     return float("inf")
-                # HAPP displays the better of two GET probes.
+                # HAPP displays the better successful result of two GET probes.
                 return min(samples) * 1000.0
             finally:
                 proc.terminate()
