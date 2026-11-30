@@ -56,6 +56,7 @@ jobs:
 
           # Keep this run's freshly generated list outside the worktree.
           cp mimic-vpn.txt "$RUNNER_TEMP/mimic-vpn.txt"
+          cp report.md "$RUNNER_TEMP/report.md"
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -67,7 +68,8 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             cp "$RUNNER_TEMP/mimic-vpn.txt" mimic-vpn.txt
-            git add mimic-vpn.txt
+            cp "$RUNNER_TEMP/report.md" report.md
+            git add mimic-vpn.txt report.md
 
             if git diff --cached --quiet; then
               echo "Subscription is already up to date."
