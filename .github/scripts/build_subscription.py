@@ -1012,6 +1012,74 @@ def main():
 
     if len(output) <= 1:
         raise RuntimeError("Не удалось определить страны ни для одного сервера; прежняя подписка сохранится")
+
+    # Publish a credential-free Markdown report alongside the subscription.
+    country_rows = []
+    for country in winner_countries:
+        country_nodes = [uri for item_country, uri in entries if item_country == country]
+        successful_pings = [latency_ms.get(uri, float("inf")) for uri in country_nodes]
+        measured = [value for value in successful_pings if math.isfinite(value)]
+        winner = best_by_country.get(country)
+        best_ping = f"{latency_ms[winner]:.1f} ms" if winner else "не измерен"
+        country_rows.append(
+            f"| {country} | {len(country_nodes)} | {len(measured)} | "
+            f"{len(country_nodes) - len(measured)} | {best_ping} |"
+        )
+
+    report_lines = [
+        "# MIMIC-VPN — отчёт проверки",
+        "",
+        f"Обновлено (UTC): {time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())}",
+        "",
+        "> В отчёте нет VPN-ссылок, паролей, UUID или IP-адресов серверов.",
+        "",
+        "## Итоги",
+        "",
+        f"- Уникальных полученных конфигов: {len(raw_entries)}",
+        f"- С определённой страной и отправлено на VPN-тест: {len(tested_keys)}",
+        f"- Прошло проверку туннеля: {len(entries)}",
+        f"- Не прошло проверку туннеля: {active_failed}",
+        f"- Неподдерживаемые протоколы/транспорты: {unsupported}",
+        f"- Страна не определена: {untested_country}",
+        f"- Серверов опубликовано: {len(output) - 3}",
+        "",
+        "## Результаты по странам",
+        "",
+        "| Страна | Прошло VPN-тест | Успешный ping | Ping не измерен | Лучший ping |",
+        "|---|---:|---:|---:|---:|",
+        *country_rows,
+        "",
+        "## Источники",
+        "",
+        "| Источник | Получено ссылок | Уникальных конфигов | Проверено | Прошло | Не прошло |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for name, _ in SOURCES:
+        keys = source_uris[name]
+        tested = len(keys & tested_keys)
+        passed = len(keys & passed_keys)
+        report_lines.append(
+            f"| {name} | {source_counts.get(name, 0)} | {len(keys)} | "
+            f"{tested} | {passed} | {tested - passed} |"
+        )
+    report_lines.extend([
+        "",
+        "## Методика",
+        "",
+        "- VPN-проверка выполняется через отдельный Xray/SOCKS-туннель.",
+        "- Успех подтверждается несколькими HTTPS-проверками и отличием exit IP от прямого IP runner.",
+        "- Ping — две HTTPS GET-проверки; сохраняется лучший успешный результат.",
+        "- Ping не является тестом пропускной способности или стабильности на длительном интервале.",
+        "- Страна определяется по метке источника или геолокации IP хоста; это не гарантия физического расположения.",
+        "",
+        "## Состояние источников",
+        "",
+    ])
+    for name, _ in SOURCES:
+        error = next((message for source, message in source_errors if source == name), "")
+        report_lines.append(f"- {name}: {'ошибка загрузки/разбора' if error else 'получен'}")
+    Path("report.md").write_text("\n".join(report_lines) + "\n", encoding="utf-8")
+
     OUT.write_text("\n".join(output) + "\n", encoding="utf-8")
     print(f"Готово: {len(output)-1} серверов прошли реальный VPN-тест; не прошли тест: {active_failed}; неподдерживаемые форматы/транспорты: {unsupported}; исключено без страны: {skipped}")
     for country in winner_countries:
