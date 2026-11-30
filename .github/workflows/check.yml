@@ -15,7 +15,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: mimic-vpn-static-validation
+  group: mimic-vpn-subscription
   cancel-in-progress: false
 
 jobs:
