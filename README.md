@@ -38,3 +38,16 @@ These checks reduce exposure to plainly unencrypted or misconfigured profiles. T
 The generated subscription also includes a HAPP routing profile that configures encrypted DNS-over-HTTPS (DoH): Cloudflare for remote/proxied DNS and Google for domestic DNS, with the DNS hostnames pinned to their documented IP addresses. HAPP imports and activates this profile from the subscription body. The profile is refreshed with the subscription every 6 hours.
 
 DoH encrypts DNS requests between the HAPP client and the selected DNS resolver. It is **not** a second VPN tunnel and does not hide all connection metadata. The DNS resolver can still process the queries it receives; the VPN server can still observe connection metadata and destination IP addresses. This configuration does not make third-party VPN operators trustworthy or guarantee no logs. Users who prefer another DNS provider can change the routing profile in HAPP after import, if the app permits it for their subscription.
+
+
+## Static subscription validation
+
+The separate check.py workflow runs hourly and manually. It performs static syntax validation only; it does not connect to proxy servers and does not claim that any entry is working. It creates mimic-vpn-validated.txt and report.md, while leaving the source mimic-vpn.txt unchanged. Entries are syntax-valid only, not network-tested.
+
+Run locally with Python 3.11:
+
+```bash
+python check.py --input mimic-vpn.txt
+```
+
+This performs parsing and format checks from the local machine. It does not perform a live proxy test.
