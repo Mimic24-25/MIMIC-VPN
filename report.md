@@ -1,52 +1,63 @@
-# MIMIC-VPN static validation report
+# MIMIC-VPN — отчёт проверки
 
-> Syntax validation only. No proxy was contacted; entries are NOT confirmed working.
+Обновлено (UTC): 2026-12-04 08:43:18
 
-## Summary
+> В отчёте нет VPN-ссылок, паролей, UUID или IP-адресов серверов.
 
-- Input lines: 88
-- Candidate VLESS/Trojan nodes: 57
-- Duplicates: 1
-- Invalid/unsupported lines: 28
-- Excluded due to token in path: 0
-- Syntax-valid entries written: 56
-- Service lines preserved: 3
+## Итоги
 
-## Rejected entries
+- Уникальных полученных конфигов: 382
+- С определённой страной и отправлено на VPN-тест: 376
+- Прошло проверку туннеля: 179
+- Не прошло проверку туннеля: 197
+- Неподдерживаемые протоколы/транспорты: 0
+- Страна не определена: 6
+- Серверов опубликовано: 179
 
-- Line 7: <non-node line> — unsupported line
-- Line 8: <non-node line> — unsupported line
-- Line 9: <non-node line> — unsupported line
-- Line 16: <non-node line> — unsupported line
-- Line 18: <non-node line> — unsupported line
-- Line 20: <non-node line> — unsupported line
-- Line 22: <non-node line> — unsupported line
-- Line 23: <non-node line> — unsupported line
-- Line 28: <non-node line> — unsupported line
-- Line 35: vless://d877…@94.183.164.102:443 — TLS without explicit type
-- Line 36: <non-node line> — unsupported line
-- Line 55: vless://f961…@196.240.125.18:8443 — TLS without explicit type
-- Line 65: <non-node line> — unsupported line
-- Line 66: <non-node line> — unsupported line
-- Line 67: <non-node line> — unsupported line
-- Line 68: <non-node line> — unsupported line
-- Line 69: <non-node line> — unsupported line
-- Line 70: <non-node line> — unsupported line
-- Line 71: <non-node line> — unsupported line
-- Line 72: <non-node line> — unsupported line
-- Line 73: <non-node line> — unsupported line
-- Line 74: <non-node line> — unsupported line
-- Line 75: <non-node line> — unsupported line
-- Line 76: <non-node line> — unsupported line
-- Line 77: <non-node line> — unsupported line
-- Line 78: <non-node line> — unsupported line
-- Line 79: <non-node line> — unsupported line
-- Line 86: <non-node line> — unsupported line
-- Line 52: vless://d6f8…@168.113.143.31:443 — duplicate (fp ignored)
+## Результаты по странам
 
-## Security notes
+| Страна | Прошло VPN-тест | Успешный ping | Ping не измерен | Лучший ping |
+|---|---:|---:|---:|---:|
+| Нидерланды | 29 | 23 | 6 | 471.4 ms |
+| Германия | 22 | 22 | 0 | 503.7 ms |
+| Финляндия | 9 | 8 | 1 | 331.3 ms |
+| США | 22 | 22 | 0 | 129.7 ms |
+| Австрия | 3 | 3 | 0 | 720.1 ms |
+| Беларусь | 1 | 1 | 0 | 3402.5 ms |
+| Бразилия | 2 | 2 | 0 | 652.3 ms |
+| Великобритания | 6 | 6 | 0 | 310.5 ms |
+| Италия | 1 | 1 | 0 | 550.7 ms |
+| Казахстан | 1 | 1 | 0 | 1218.0 ms |
+| Малайзия | 1 | 1 | 0 | 1079.4 ms |
+| Польша | 11 | 10 | 1 | 301.7 ms |
+| Россия | 47 | 44 | 3 | 404.0 ms |
+| Сингапур | 3 | 3 | 0 | 785.9 ms |
+| Турция | 1 | 1 | 0 | 747.2 ms |
+| Франция | 10 | 10 | 0 | 545.0 ms |
+| Швейцария | 3 | 2 | 1 | 559.7 ms |
+| Швеция | 2 | 2 | 0 | 608.4 ms |
+| Эстония | 5 | 5 | 0 | 344.1 ms |
 
-- Credentials are never printed; identifiers are masked.
-- A token= query in path is reported and excluded from the generated file.
-- mimic-vpn.txt is read-only and is never overwritten.
-- No latency, exit-IP, country, or availability test is performed.
+## Источники
+
+| Источник | Получено ссылок | Уникальных конфигов | Проверено | Прошло | Не прошло |
+|---|---:|---:|---:|---:|---:|
+| Wepogp-1 | 2 | 1 | 0 | 0 | 0 |
+| VlessForU | 308 | 308 | 271 | 138 | 133 |
+| Wepogp-2 | 0 | 0 | 0 | 0 | 0 |
+| FreeVPN-Cracks | 146 | 73 | 49 | 20 | 29 |
+
+## Методика
+
+- VPN-проверка выполняется через отдельный Xray/SOCKS-туннель.
+- Успех подтверждается несколькими HTTPS-проверками и отличием exit IP от прямого IP runner.
+- Ping — две HTTPS GET-проверки; сохраняется лучший успешный результат.
+- Ping не является тестом пропускной способности или стабильности на длительном интервале.
+- Страна определяется по метке источника или геолокации IP хоста; это не гарантия физического расположения.
+
+## Состояние источников
+
+- Wepogp-1: получен
+- VlessForU: получен
+- Wepogp-2: ошибка загрузки/разбора
+- FreeVPN-Cracks: получен
