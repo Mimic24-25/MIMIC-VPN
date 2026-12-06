@@ -1,62 +1,83 @@
-# MIMIC-VPN static validation report
+# MIMIC-VPN — отчёт проверки
 
-> Syntax validation only. No proxy was contacted; entries are NOT confirmed working.
+Обновлено (UTC): 2026-12-06 23:31:09
 
-## Summary
+> В отчёте нет VPN-ссылок, паролей, UUID или IP-адресов серверов.
 
-- Input lines: 193
-- Candidate VLESS/Trojan nodes: 153
-- Duplicates: 2
-- Invalid/unsupported lines: 37
-- Excluded due to token in path: 0
-- Syntax-valid entries written: 151
-- Service lines preserved: 3
+## Итоги
 
-## Rejected entries
+- Уникальных полученных конфигов: 546
+- С определённой страной и отправлено на VPN-тест: 541
+- Прошло проверку туннеля: 278
+- Не прошло проверку туннеля: 263
+- Неподдерживаемые протоколы/транспорты: 0
+- Страна не определена: 5
+- Серверов опубликовано: 278
 
-- Line 7: <non-node line> — unsupported line
-- Line 12: <non-node line> — unsupported line
-- Line 26: <non-node line> — unsupported line
-- Line 33: <non-node line> — unsupported line
-- Line 38: <non-node line> — unsupported line
-- Line 41: <non-node line> — unsupported line
-- Line 47: vless://6415…@89.125.112.172:443 — TLS without explicit type
-- Line 50: vless://9f2a…@88.216.70.70:443 — TLS without explicit type
-- Line 54: <non-node line> — unsupported line
-- Line 77: vless://9f2a…@50.7.169.245:443 — TLS without explicit type
-- Line 87: <non-node line> — unsupported line
-- Line 88: <non-node line> — unsupported line
-- Line 93: vless://0ae5…@188.130.231.33:8508 — TLS without explicit type
-- Line 105: vless://6415…@37.235.220.1:443 — TLS without explicit type
-- Line 106: vless://6415…@37.235.243.133:443 — TLS without explicit type
-- Line 140: vless://fedc…@196.240.125.229:8443 — TLS without explicit type
-- Line 147: trojan://afb6…@66.212.28.12:3756 — TLS without explicit type
-- Line 148: trojan://afb6…@66.212.28.12:8620 — TLS without explicit type
-- Line 151: trojan://ca71…@157.254.38.210:20003 — TLS without explicit type
-- Line 158: <non-node line> — unsupported line
-- Line 159: <non-node line> — unsupported line
-- Line 160: <non-node line> — unsupported line
-- Line 161: <non-node line> — unsupported line
-- Line 162: <non-node line> — unsupported line
-- Line 163: <non-node line> — unsupported line
-- Line 164: <non-node line> — unsupported line
-- Line 165: <non-node line> — unsupported line
-- Line 166: <non-node line> — unsupported line
-- Line 167: <non-node line> — unsupported line
-- Line 168: <non-node line> — unsupported line
-- Line 169: <non-node line> — unsupported line
-- Line 170: <non-node line> — unsupported line
-- Line 171: <non-node line> — unsupported line
-- Line 172: <non-node line> — unsupported line
-- Line 181: trojan://3T6z…@136.176.67.243:8443 — TLS without explicit type
-- Line 185: vless://6415…@194.58.222.142:443 — TLS without explicit type
-- Line 191: <non-node line> — unsupported line
-- Line 123: vless://f961…@196.240.125.18:8443 — duplicate (fp ignored)
-- Line 139: vless://fedc…@196.240.125.227:8443 — duplicate (fp ignored)
+## Результаты по странам
 
-## Security notes
+| Страна | Прошло VPN-тест | Успешный ping | Ping не измерен | Лучший ping |
+|---|---:|---:|---:|---:|
+| Нидерланды | 28 | 28 | 0 | 302.5 ms |
+| Германия | 49 | 48 | 1 | 310.1 ms |
+| Финляндия | 24 | 24 | 0 | 358.1 ms |
+| США | 23 | 23 | 0 | 52.7 ms |
+| Австралия | 1 | 1 | 0 | 1044.0 ms |
+| Австрия | 3 | 3 | 0 | 673.4 ms |
+| Албания | 1 | 1 | 0 | 598.0 ms |
+| Беларусь | 1 | 1 | 0 | 784.8 ms |
+| Бразилия | 3 | 3 | 0 | 675.6 ms |
+| Великобритания | 5 | 5 | 0 | 275.7 ms |
+| Венгрия | 1 | 1 | 0 | 661.2 ms |
+| Гонконг | 3 | 3 | 0 | 652.3 ms |
+| Грузия | 1 | 1 | 0 | 499.2 ms |
+| Дания | 1 | 1 | 0 | 660.1 ms |
+| Испания | 4 | 4 | 0 | 408.7 ms |
+| Италия | 1 | 1 | 0 | 696.9 ms |
+| Казахстан | 3 | 3 | 0 | 988.0 ms |
+| Канада | 2 | 2 | 0 | 319.1 ms |
+| Кипр | 1 | 1 | 0 | 791.2 ms |
+| Латвия | 2 | 2 | 0 | 755.8 ms |
+| Ливия | 1 | 1 | 0 | 717.4 ms |
+| Литва | 1 | 1 | 0 | 784.8 ms |
+| Мексика | 1 | 1 | 0 | 234.1 ms |
+| Молдова | 1 | 1 | 0 | 725.2 ms |
+| Нигерия | 1 | 1 | 0 | 693.6 ms |
+| Норвегия | 1 | 1 | 0 | 365.1 ms |
+| Польша | 13 | 13 | 0 | 655.3 ms |
+| Португалия | 1 | 1 | 0 | 731.2 ms |
+| Россия | 61 | 57 | 4 | 430.2 ms |
+| Румыния | 3 | 3 | 0 | 769.5 ms |
+| Сингапур | 3 | 3 | 0 | 381.8 ms |
+| Тайвань | 2 | 2 | 0 | 738.3 ms |
+| Турция | 7 | 5 | 2 | 482.2 ms |
+| Франция | 7 | 7 | 0 | 312.4 ms |
+| Швейцария | 4 | 4 | 0 | 326.7 ms |
+| Швеция | 5 | 5 | 0 | 653.5 ms |
+| Эстония | 7 | 7 | 0 | 313.3 ms |
+| ЮАР | 1 | 1 | 0 | 1223.4 ms |
+| Япония | 1 | 1 | 0 | 491.6 ms |
 
-- Credentials are never printed; identifiers are masked.
-- A token= query in path is reported and excluded from the generated file.
-- mimic-vpn.txt is read-only and is never overwritten.
-- No latency, exit-IP, country, or availability test is performed.
+## Источники
+
+| Источник | Получено ссылок | Уникальных конфигов | Проверено | Прошло | Не прошло |
+|---|---:|---:|---:|---:|---:|
+| Wepogp-1 | 2 | 1 | 0 | 0 | 0 |
+| VlessForU | 483 | 483 | 423 | 225 | 198 |
+| Wepogp-2 | 0 | 0 | 0 | 0 | 0 |
+| FreeVPN-Cracks | 124 | 62 | 38 | 23 | 15 |
+
+## Методика
+
+- VPN-проверка выполняется через отдельный Xray/SOCKS-туннель.
+- Успех подтверждается несколькими HTTPS-проверками и отличием exit IP от прямого IP runner.
+- Ping — две HTTPS GET-проверки; сохраняется лучший успешный результат.
+- Ping не является тестом пропускной способности или стабильности на длительном интервале.
+- Страна определяется по метке источника или геолокации IP хоста; это не гарантия физического расположения.
+
+## Состояние источников
+
+- Wepogp-1: получен
+- VlessForU: получен
+- Wepogp-2: ошибка загрузки/разбора
+- FreeVPN-Cracks: получен
