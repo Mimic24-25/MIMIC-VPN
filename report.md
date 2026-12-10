@@ -1,61 +1,55 @@
-# MIMIC-VPN — отчёт проверки
+# MIMIC-VPN static validation report
 
-Обновлено (UTC): 2026-12-10 09:41:23
+> Syntax validation only. No proxy was contacted; entries are NOT confirmed working.
 
-> В отчёте нет VPN-ссылок, паролей, UUID или IP-адресов серверов.
+## Summary
 
-## Итоги
+- Input lines: 130
+- Candidate VLESS/Trojan nodes: 95
+- Duplicates: 0
+- Invalid/unsupported lines: 32
+- Excluded due to token in path: 0
+- Syntax-valid entries written: 95
+- Service lines preserved: 3
 
-- Уникальных полученных конфигов: 331
-- С определённой страной и отправлено на VPN-тест: 327
-- Прошло проверку туннеля: 127
-- Не прошло проверку туннеля: 200
-- Неподдерживаемые протоколы/транспорты: 0
-- Страна не определена: 4
-- Серверов опубликовано: 127
+## Rejected entries
 
-## Результаты по странам
+- Line 7: <non-node line> — unsupported line
+- Line 8: <non-node line> — unsupported line
+- Line 9: <non-node line> — unsupported line
+- Line 10: <non-node line> — unsupported line
+- Line 15: trojan://UX82…@45.135.228.80:443 — TLS without explicit type
+- Line 16: <non-node line> — unsupported line
+- Line 20: <non-node line> — unsupported line
+- Line 21: <non-node line> — unsupported line
+- Line 29: <non-node line> — unsupported line
+- Line 33: vless://adef…@196.198.111.206:8443 — TLS without explicit type
+- Line 35: vless://adef…@196.198.111.213:8443 — TLS without explicit type
+- Line 42: vless://adef…@196.198.111.238:8443 — TLS without explicit type
+- Line 44: vless://adef…@196.198.111.251:8443 — TLS without explicit type
+- Line 55: <non-node line> — unsupported line
+- Line 93: <non-node line> — unsupported line
+- Line 94: <non-node line> — unsupported line
+- Line 95: <non-node line> — unsupported line
+- Line 96: <non-node line> — unsupported line
+- Line 97: <non-node line> — unsupported line
+- Line 98: <non-node line> — unsupported line
+- Line 99: <non-node line> — unsupported line
+- Line 100: <non-node line> — unsupported line
+- Line 101: <non-node line> — unsupported line
+- Line 102: <non-node line> — unsupported line
+- Line 103: <non-node line> — unsupported line
+- Line 104: <non-node line> — unsupported line
+- Line 105: <non-node line> — unsupported line
+- Line 106: <non-node line> — unsupported line
+- Line 107: <non-node line> — unsupported line
+- Line 109: <non-node line> — unsupported line
+- Line 129: <non-node line> — unsupported line
+- Line 130: <non-node line> — unsupported line
 
-| Страна | Прошло VPN-тест | Успешный ping | Ping не измерен | Лучший ping |
-|---|---:|---:|---:|---:|
-| Нидерланды | 12 | 12 | 0 | 245.6 ms |
-| Германия | 9 | 9 | 0 | 197.1 ms |
-| Финляндия | 8 | 8 | 0 | 487.0 ms |
-| США | 33 | 33 | 0 | 37.4 ms |
-| Австрия | 1 | 1 | 0 | 484.5 ms |
-| Бразилия | 2 | 2 | 0 | 533.6 ms |
-| Великобритания | 2 | 2 | 0 | 354.8 ms |
-| Италия | 1 | 1 | 0 | 500.5 ms |
-| Казахстан | 16 | 16 | 0 | 610.7 ms |
-| Россия | 19 | 18 | 1 | 409.6 ms |
-| Румыния | 3 | 3 | 0 | 873.5 ms |
-| Сингапур | 3 | 3 | 0 | 900.4 ms |
-| Турция | 2 | 0 | 2 | не измерен |
-| Франция | 4 | 4 | 0 | 393.2 ms |
-| Швейцария | 8 | 7 | 1 | 268.5 ms |
-| Швеция | 3 | 3 | 0 | 295.3 ms |
-| ЮАР | 1 | 1 | 0 | 607.4 ms |
+## Security notes
 
-## Источники
-
-| Источник | Получено ссылок | Уникальных конфигов | Проверено | Прошло | Не прошло |
-|---|---:|---:|---:|---:|---:|
-| Wepogp-1 | 2 | 1 | 0 | 0 | 0 |
-| VlessForU | 268 | 268 | 245 | 114 | 131 |
-| Wepogp-2 | 0 | 0 | 0 | 0 | 0 |
-| FreeVPN-Cracks | 124 | 62 | 38 | 12 | 26 |
-
-## Методика
-
-- VPN-проверка выполняется через отдельный Xray/SOCKS-туннель.
-- Успех подтверждается несколькими HTTPS-проверками и отличием exit IP от прямого IP runner.
-- Ping — две HTTPS GET-проверки; сохраняется лучший успешный результат.
-- Ping не является тестом пропускной способности или стабильности на длительном интервале.
-- Страна определяется по метке источника или геолокации IP хоста; это не гарантия физического расположения.
-
-## Состояние источников
-
-- Wepogp-1: получен
-- VlessForU: получен
-- Wepogp-2: ошибка загрузки/разбора
-- FreeVPN-Cracks: получен
+- Credentials are never printed; identifiers are masked.
+- A token= query in path is reported and excluded from the generated file.
+- mimic-vpn.txt is read-only and is never overwritten.
+- No latency, exit-IP, country, or availability test is performed.
