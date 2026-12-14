@@ -1,62 +1,51 @@
-# MIMIC-VPN — отчёт проверки
+# MIMIC-VPN static validation report
 
-Обновлено (UTC): 2026-12-13 17:43:08
+> Syntax validation only. No proxy was contacted; entries are NOT confirmed working.
 
-> В отчёте нет VPN-ссылок, паролей, UUID или IP-адресов серверов.
+## Summary
 
-## Итоги
+- Input lines: 74
+- Candidate VLESS/Trojan nodes: 44
+- Duplicates: 1
+- Invalid/unsupported lines: 27
+- Excluded due to token in path: 0
+- Syntax-valid entries written: 43
+- Service lines preserved: 3
 
-- Уникальных полученных конфигов: 210
-- С определённой страной и отправлено на VPN-тест: 206
-- Прошло проверку туннеля: 71
-- Не прошло проверку туннеля: 135
-- Неподдерживаемые протоколы/транспорты: 0
-- Страна не определена: 4
-- Серверов опубликовано: 71
+## Rejected entries
 
-## Результаты по странам
+- Line 8: <non-node line> — unsupported line
+- Line 9: <non-node line> — unsupported line
+- Line 10: <non-node line> — unsupported line
+- Line 17: <non-node line> — unsupported line
+- Line 20: <non-node line> — unsupported line
+- Line 21: <non-node line> — unsupported line
+- Line 22: <non-node line> — unsupported line
+- Line 30: <non-node line> — unsupported line
+- Line 35: vless://adef…@196.198.111.206:8443 — TLS without explicit type
+- Line 37: vless://adef…@196.198.111.213:8443 — TLS without explicit type
+- Line 46: vless://adef…@196.198.111.251:8443 — TLS without explicit type
+- Line 57: <non-node line> — unsupported line
+- Line 58: <non-node line> — unsupported line
+- Line 59: <non-node line> — unsupported line
+- Line 60: <non-node line> — unsupported line
+- Line 61: <non-node line> — unsupported line
+- Line 62: <non-node line> — unsupported line
+- Line 63: <non-node line> — unsupported line
+- Line 64: <non-node line> — unsupported line
+- Line 65: <non-node line> — unsupported line
+- Line 66: <non-node line> — unsupported line
+- Line 67: <non-node line> — unsupported line
+- Line 68: <non-node line> — unsupported line
+- Line 69: <non-node line> — unsupported line
+- Line 70: <non-node line> — unsupported line
+- Line 71: <non-node line> — unsupported line
+- Line 74: <non-node line> — unsupported line
+- Line 54: vless://ffa0…@72.56.8.47:443 — duplicate (fp ignored)
 
-| Страна | Прошло VPN-тест | Успешный ping | Ping не измерен | Лучший ping |
-|---|---:|---:|---:|---:|
-| Нидерланды | 4 | 3 | 1 | 627.4 ms |
-| Германия | 9 | 9 | 0 | 417.6 ms |
-| Финляндия | 3 | 3 | 0 | 775.2 ms |
-| США | 17 | 17 | 0 | 53.3 ms |
-| Австрия | 1 | 1 | 0 | 760.1 ms |
-| Бразилия | 2 | 2 | 0 | 837.6 ms |
-| Великобритания | 2 | 2 | 0 | 580.0 ms |
-| Гонконг | 1 | 0 | 1 | не измерен |
-| Казахстан | 16 | 16 | 0 | 819.0 ms |
-| Латвия | 1 | 1 | 0 | 1023.2 ms |
-| Молдова | 1 | 1 | 0 | 2864.5 ms |
-| Польша | 1 | 1 | 0 | 667.2 ms |
-| Россия | 7 | 7 | 0 | 575.5 ms |
-| Румыния | 1 | 1 | 0 | 2132.5 ms |
-| Сингапур | 1 | 1 | 0 | 764.0 ms |
-| Франция | 1 | 1 | 0 | 2044.1 ms |
-| Чехия | 1 | 1 | 0 | 872.1 ms |
-| Швеция | 2 | 2 | 0 | 713.4 ms |
+## Security notes
 
-## Источники
-
-| Источник | Получено ссылок | Уникальных конфигов | Проверено | Прошло | Не прошло |
-|---|---:|---:|---:|---:|---:|
-| Wepogp-1 | 2 | 1 | 0 | 0 | 0 |
-| VlessForU | 169 | 169 | 156 | 64 | 92 |
-| Wepogp-2 | 0 | 0 | 0 | 0 | 0 |
-| FreeVPN-Cracks | 80 | 40 | 31 | 7 | 24 |
-
-## Методика
-
-- VPN-проверка выполняется через отдельный Xray/SOCKS-туннель.
-- Успех подтверждается несколькими HTTPS-проверками и отличием exit IP от прямого IP runner.
-- Ping — две HTTPS GET-проверки; сохраняется лучший успешный результат.
-- Ping не является тестом пропускной способности или стабильности на длительном интервале.
-- Страна определяется по метке источника или геолокации IP хоста; это не гарантия физического расположения.
-
-## Состояние источников
-
-- Wepogp-1: получен
-- VlessForU: получен
-- Wepogp-2: ошибка загрузки/разбора
-- FreeVPN-Cracks: получен
+- Credentials are never printed; identifiers are masked.
+- A token= query in path is reported and excluded from the generated file.
+- mimic-vpn.txt is read-only and is never overwritten.
+- No latency, exit-IP, country, or availability test is performed.
