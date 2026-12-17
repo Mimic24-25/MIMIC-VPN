@@ -1,89 +1,189 @@
-# MIMIC-VPN — отчёт проверки
+# MIMIC-VPN static validation report
 
-Обновлено (UTC): 2026-12-16 21:50:33
+> Syntax validation only. No proxy was contacted; entries are NOT confirmed working.
 
-> В отчёте нет VPN-ссылок, паролей, UUID или IP-адресов серверов.
+## Summary
 
-## Итоги
+- Input lines: 271
+- Candidate VLESS/Trojan nodes: 103
+- Duplicates: 1
+- Invalid/unsupported lines: 165
+- Excluded due to token in path: 0
+- Syntax-valid entries written: 102
+- Service lines preserved: 3
 
-- Уникальных полученных конфигов: 450
-- С определённой страной и отправлено на VPN-тест: 441
-- Прошло проверку туннеля: 268
-- Не прошло проверку туннеля: 173
-- Неподдерживаемые протоколы/транспорты: 0
-- Страна не определена: 9
-- Серверов опубликовано: 268
+## Rejected entries
 
-## Результаты по странам
+- Line 7: <non-node line> — unsupported line
+- Line 8: <non-node line> — unsupported line
+- Line 10: <non-node line> — unsupported line
+- Line 13: <non-node line> — unsupported line
+- Line 14: <non-node line> — unsupported line
+- Line 16: <non-node line> — unsupported line
+- Line 17: <non-node line> — unsupported line
+- Line 19: <non-node line> — unsupported line
+- Line 20: <non-node line> — unsupported line
+- Line 21: <non-node line> — unsupported line
+- Line 24: <non-node line> — unsupported line
+- Line 25: <non-node line> — unsupported line
+- Line 26: <non-node line> — unsupported line
+- Line 27: <non-node line> — unsupported line
+- Line 28: <non-node line> — unsupported line
+- Line 30: <non-node line> — unsupported line
+- Line 31: <non-node line> — unsupported line
+- Line 33: <non-node line> — unsupported line
+- Line 37: <non-node line> — unsupported line
+- Line 38: <non-node line> — unsupported line
+- Line 39: <non-node line> — unsupported line
+- Line 40: <non-node line> — unsupported line
+- Line 42: <non-node line> — unsupported line
+- Line 43: <non-node line> — unsupported line
+- Line 44: <non-node line> — unsupported line
+- Line 47: <non-node line> — unsupported line
+- Line 49: <non-node line> — unsupported line
+- Line 50: <non-node line> — unsupported line
+- Line 51: <non-node line> — unsupported line
+- Line 52: <non-node line> — unsupported line
+- Line 53: <non-node line> — unsupported line
+- Line 54: <non-node line> — unsupported line
+- Line 55: <non-node line> — unsupported line
+- Line 56: <non-node line> — unsupported line
+- Line 57: <non-node line> — unsupported line
+- Line 58: <non-node line> — unsupported line
+- Line 59: <non-node line> — unsupported line
+- Line 60: <non-node line> — unsupported line
+- Line 62: <non-node line> — unsupported line
+- Line 63: <non-node line> — unsupported line
+- Line 64: <non-node line> — unsupported line
+- Line 65: <non-node line> — unsupported line
+- Line 66: <non-node line> — unsupported line
+- Line 67: <non-node line> — unsupported line
+- Line 68: <non-node line> — unsupported line
+- Line 69: <non-node line> — unsupported line
+- Line 84: <non-node line> — unsupported line
+- Line 85: <non-node line> — unsupported line
+- Line 90: <non-node line> — unsupported line
+- Line 91: <non-node line> — unsupported line
+- Line 92: <non-node line> — unsupported line
+- Line 93: <non-node line> — unsupported line
+- Line 95: <non-node line> — unsupported line
+- Line 96: <non-node line> — unsupported line
+- Line 97: <non-node line> — unsupported line
+- Line 98: <non-node line> — unsupported line
+- Line 99: <non-node line> — unsupported line
+- Line 100: <non-node line> — unsupported line
+- Line 101: <non-node line> — unsupported line
+- Line 102: <non-node line> — unsupported line
+- Line 103: <non-node line> — unsupported line
+- Line 104: <non-node line> — unsupported line
+- Line 105: <non-node line> — unsupported line
+- Line 106: <non-node line> — unsupported line
+- Line 107: <non-node line> — unsupported line
+- Line 108: <non-node line> — unsupported line
+- Line 109: <non-node line> — unsupported line
+- Line 110: <non-node line> — unsupported line
+- Line 111: <non-node line> — unsupported line
+- Line 112: <non-node line> — unsupported line
+- Line 113: <non-node line> — unsupported line
+- Line 114: <non-node line> — unsupported line
+- Line 115: <non-node line> — unsupported line
+- Line 116: <non-node line> — unsupported line
+- Line 117: <non-node line> — unsupported line
+- Line 118: <non-node line> — unsupported line
+- Line 119: <non-node line> — unsupported line
+- Line 120: <non-node line> — unsupported line
+- Line 121: <non-node line> — unsupported line
+- Line 124: <non-node line> — unsupported line
+- Line 137: <non-node line> — unsupported line
+- Line 138: <non-node line> — unsupported line
+- Line 145: <non-node line> — unsupported line
+- Line 146: <non-node line> — unsupported line
+- Line 178: <non-node line> — unsupported line
+- Line 179: <non-node line> — unsupported line
+- Line 180: <non-node line> — unsupported line
+- Line 181: <non-node line> — unsupported line
+- Line 182: <non-node line> — unsupported line
+- Line 183: <non-node line> — unsupported line
+- Line 184: <non-node line> — unsupported line
+- Line 185: <non-node line> — unsupported line
+- Line 186: <non-node line> — unsupported line
+- Line 187: <non-node line> — unsupported line
+- Line 188: <non-node line> — unsupported line
+- Line 189: <non-node line> — unsupported line
+- Line 190: <non-node line> — unsupported line
+- Line 191: <non-node line> — unsupported line
+- Line 192: <non-node line> — unsupported line
+- Line 193: <non-node line> — unsupported line
+- Line 194: <non-node line> — unsupported line
+- Line 195: <non-node line> — unsupported line
+- Line 196: <non-node line> — unsupported line
+- Line 197: <non-node line> — unsupported line
+- Line 198: <non-node line> — unsupported line
+- Line 199: <non-node line> — unsupported line
+- Line 200: <non-node line> — unsupported line
+- Line 201: <non-node line> — unsupported line
+- Line 202: <non-node line> — unsupported line
+- Line 203: <non-node line> — unsupported line
+- Line 204: <non-node line> — unsupported line
+- Line 205: <non-node line> — unsupported line
+- Line 206: <non-node line> — unsupported line
+- Line 207: <non-node line> — unsupported line
+- Line 208: <non-node line> — unsupported line
+- Line 209: <non-node line> — unsupported line
+- Line 210: <non-node line> — unsupported line
+- Line 211: <non-node line> — unsupported line
+- Line 212: <non-node line> — unsupported line
+- Line 213: <non-node line> — unsupported line
+- Line 214: <non-node line> — unsupported line
+- Line 215: <non-node line> — unsupported line
+- Line 216: <non-node line> — unsupported line
+- Line 217: <non-node line> — unsupported line
+- Line 218: <non-node line> — unsupported line
+- Line 219: <non-node line> — unsupported line
+- Line 220: <non-node line> — unsupported line
+- Line 221: <non-node line> — unsupported line
+- Line 222: <non-node line> — unsupported line
+- Line 224: <non-node line> — unsupported line
+- Line 225: <non-node line> — unsupported line
+- Line 226: <non-node line> — unsupported line
+- Line 227: <non-node line> — unsupported line
+- Line 228: <non-node line> — unsupported line
+- Line 229: <non-node line> — unsupported line
+- Line 230: <non-node line> — unsupported line
+- Line 231: <non-node line> — unsupported line
+- Line 232: <non-node line> — unsupported line
+- Line 233: <non-node line> — unsupported line
+- Line 234: <non-node line> — unsupported line
+- Line 235: <non-node line> — unsupported line
+- Line 236: <non-node line> — unsupported line
+- Line 237: <non-node line> — unsupported line
+- Line 238: <non-node line> — unsupported line
+- Line 239: <non-node line> — unsupported line
+- Line 240: <non-node line> — unsupported line
+- Line 241: <non-node line> — unsupported line
+- Line 242: <non-node line> — unsupported line
+- Line 243: <non-node line> — unsupported line
+- Line 244: <non-node line> — unsupported line
+- Line 245: <non-node line> — unsupported line
+- Line 246: <non-node line> — unsupported line
+- Line 247: <non-node line> — unsupported line
+- Line 248: <non-node line> — unsupported line
+- Line 249: <non-node line> — unsupported line
+- Line 250: <non-node line> — unsupported line
+- Line 253: <non-node line> — unsupported line
+- Line 254: <non-node line> — unsupported line
+- Line 257: <non-node line> — unsupported line
+- Line 263: <non-node line> — unsupported line
+- Line 264: <non-node line> — unsupported line
+- Line 265: <non-node line> — unsupported line
+- Line 266: <non-node line> — unsupported line
+- Line 267: <non-node line> — unsupported line
+- Line 268: <non-node line> — unsupported line
+- Line 131: vless://652c…@188.166.109.59:8443 — duplicate (fp ignored)
 
-| Страна | Прошло VPN-тест | Успешный ping | Ping не измерен | Лучший ping |
-|---|---:|---:|---:|---:|
-| Нидерланды | 13 | 13 | 0 | 214.4 ms |
-| Германия | 17 | 17 | 0 | 248.3 ms |
-| Финляндия | 2 | 2 | 0 | 4641.1 ms |
-| США | 53 | 53 | 0 | 88.8 ms |
-| Австрия | 5 | 5 | 0 | 507.9 ms |
-| Албания | 1 | 1 | 0 | 444.4 ms |
-| Бельгия | 7 | 7 | 0 | 442.9 ms |
-| Босния и Герцеговина | 1 | 1 | 0 | 877.2 ms |
-| Бразилия | 3 | 3 | 0 | 419.3 ms |
-| Великобритания | 10 | 10 | 0 | 379.0 ms |
-| Венгрия | 1 | 1 | 0 | 563.3 ms |
-| Гонконг | 8 | 8 | 0 | 516.2 ms |
-| Греция | 1 | 1 | 0 | 658.2 ms |
-| Египет | 2 | 2 | 0 | 443.3 ms |
-| Израиль | 1 | 1 | 0 | 718.3 ms |
-| Индонезия | 1 | 1 | 0 | 791.6 ms |
-| Ирландия | 1 | 1 | 0 | 442.9 ms |
-| Испания | 1 | 1 | 0 | 528.4 ms |
-| Италия | 1 | 1 | 0 | 1469.3 ms |
-| Казахстан | 2 | 2 | 0 | 983.4 ms |
-| Канада | 28 | 28 | 0 | 86.1 ms |
-| Колумбия | 1 | 1 | 0 | 440.6 ms |
-| Латвия | 4 | 4 | 0 | 443.7 ms |
-| Литва | 2 | 2 | 0 | 452.6 ms |
-| Люксембург | 1 | 1 | 0 | 450.8 ms |
-| Молдова | 1 | 1 | 0 | 556.0 ms |
-| Непал | 1 | 1 | 0 | 799.4 ms |
-| Норвегия | 2 | 2 | 0 | 519.8 ms |
-| Польша | 9 | 8 | 1 | 273.3 ms |
-| Португалия | 1 | 1 | 0 | 781.1 ms |
-| Россия | 25 | 25 | 0 | 496.8 ms |
-| Румыния | 1 | 1 | 0 | 654.9 ms |
-| Сербия | 1 | 1 | 0 | 1062.3 ms |
-| Сингапур | 27 | 27 | 0 | 824.0 ms |
-| Таджикистан | 1 | 1 | 0 | 443.1 ms |
-| Таиланд | 1 | 1 | 0 | 795.7 ms |
-| Тайвань | 1 | 1 | 0 | 545.6 ms |
-| Турция | 3 | 3 | 0 | 446.8 ms |
-| Филиппины | 1 | 1 | 0 | 796.7 ms |
-| Франция | 4 | 4 | 0 | 441.0 ms |
-| Хорватия | 1 | 1 | 0 | 545.5 ms |
-| Швейцария | 4 | 4 | 0 | 273.6 ms |
-| Швеция | 12 | 12 | 0 | 476.5 ms |
-| Шри-Ланка | 1 | 1 | 0 | 796.8 ms |
-| Эстония | 4 | 4 | 0 | 889.4 ms |
+## Security notes
 
-## Источники
-
-| Источник | Получено ссылок | Уникальных конфигов | Проверено | Прошло | Не прошло |
-|---|---:|---:|---:|---:|---:|
-| Wepogp-1 | 2 | 1 | 0 | 0 | 0 |
-| VlessForU | 385 | 385 | 345 | 250 | 95 |
-| Wepogp-2 | 0 | 0 | 0 | 0 | 0 |
-| FreeVPN-Cracks | 128 | 64 | 46 | 14 | 32 |
-
-## Методика
-
-- VPN-проверка выполняется через отдельный Xray/SOCKS-туннель.
-- Успех подтверждается несколькими HTTPS-проверками и отличием exit IP от прямого IP runner.
-- Ping — две HTTPS GET-проверки; сохраняется лучший успешный результат.
-- Ping не является тестом пропускной способности или стабильности на длительном интервале.
-- Страна определяется по метке источника или геолокации IP хоста; это не гарантия физического расположения.
-
-## Состояние источников
-
-- Wepogp-1: получен
-- VlessForU: получен
-- Wepogp-2: ошибка загрузки/разбора
-- FreeVPN-Cracks: получен
+- Credentials are never printed; identifiers are masked.
+- A token= query in path is reported and excluded from the generated file.
+- mimic-vpn.txt is read-only and is never overwritten.
+- No latency, exit-IP, country, or availability test is performed.
