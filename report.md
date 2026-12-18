@@ -1,355 +1,91 @@
-# MIMIC-VPN static validation report
+# MIMIC-VPN — отчёт проверки
 
-> Syntax validation only. No proxy was contacted; entries are NOT confirmed working.
+Обновлено (UTC): 2026-12-18 19:01:14
 
-## Summary
+> В отчёте нет VPN-ссылок, паролей, UUID или IP-адресов серверов.
 
-- Input lines: 386
-- Candidate VLESS/Trojan nodes: 51
-- Duplicates: 0
-- Invalid/unsupported lines: 332
-- Excluded due to token in path: 0
-- Syntax-valid entries written: 51
-- Service lines preserved: 3
+## Итоги
 
-## Rejected entries
+- Уникальных полученных конфигов: 539
+- С определённой страной и отправлено на VPN-тест: 511
+- Прошло проверку туннеля: 423
+- Не прошло проверку туннеля: 88
+- Неподдерживаемые протоколы/транспорты: 0
+- Страна не определена: 28
+- Серверов опубликовано: 423
 
-- Line 5: <non-node line> — unsupported line
-- Line 6: <non-node line> — unsupported line
-- Line 7: <non-node line> — unsupported line
-- Line 8: <non-node line> — unsupported line
-- Line 9: <non-node line> — unsupported line
-- Line 11: <non-node line> — unsupported line
-- Line 14: <non-node line> — unsupported line
-- Line 15: <non-node line> — unsupported line
-- Line 16: <non-node line> — unsupported line
-- Line 17: <non-node line> — unsupported line
-- Line 18: <non-node line> — unsupported line
-- Line 19: <non-node line> — unsupported line
-- Line 20: <non-node line> — unsupported line
-- Line 21: <non-node line> — unsupported line
-- Line 22: <non-node line> — unsupported line
-- Line 23: <non-node line> — unsupported line
-- Line 24: <non-node line> — unsupported line
-- Line 25: <non-node line> — unsupported line
-- Line 26: <non-node line> — unsupported line
-- Line 27: <non-node line> — unsupported line
-- Line 28: <non-node line> — unsupported line
-- Line 29: <non-node line> — unsupported line
-- Line 30: <non-node line> — unsupported line
-- Line 31: <non-node line> — unsupported line
-- Line 32: <non-node line> — unsupported line
-- Line 33: <non-node line> — unsupported line
-- Line 34: <non-node line> — unsupported line
-- Line 36: <non-node line> — unsupported line
-- Line 37: <non-node line> — unsupported line
-- Line 38: <non-node line> — unsupported line
-- Line 40: <non-node line> — unsupported line
-- Line 41: <non-node line> — unsupported line
-- Line 42: <non-node line> — unsupported line
-- Line 43: <non-node line> — unsupported line
-- Line 44: <non-node line> — unsupported line
-- Line 45: <non-node line> — unsupported line
-- Line 46: <non-node line> — unsupported line
-- Line 47: <non-node line> — unsupported line
-- Line 48: <non-node line> — unsupported line
-- Line 49: <non-node line> — unsupported line
-- Line 50: <non-node line> — unsupported line
-- Line 51: <non-node line> — unsupported line
-- Line 53: <non-node line> — unsupported line
-- Line 54: <non-node line> — unsupported line
-- Line 55: <non-node line> — unsupported line
-- Line 56: <non-node line> — unsupported line
-- Line 57: <non-node line> — unsupported line
-- Line 58: <non-node line> — unsupported line
-- Line 59: <non-node line> — unsupported line
-- Line 60: <non-node line> — unsupported line
-- Line 61: <non-node line> — unsupported line
-- Line 62: <non-node line> — unsupported line
-- Line 63: <non-node line> — unsupported line
-- Line 64: <non-node line> — unsupported line
-- Line 65: <non-node line> — unsupported line
-- Line 66: <non-node line> — unsupported line
-- Line 67: <non-node line> — unsupported line
-- Line 68: <non-node line> — unsupported line
-- Line 69: <non-node line> — unsupported line
-- Line 70: <non-node line> — unsupported line
-- Line 71: <non-node line> — unsupported line
-- Line 73: <non-node line> — unsupported line
-- Line 74: <non-node line> — unsupported line
-- Line 75: <non-node line> — unsupported line
-- Line 76: <non-node line> — unsupported line
-- Line 77: <non-node line> — unsupported line
-- Line 78: <non-node line> — unsupported line
-- Line 79: <non-node line> — unsupported line
-- Line 80: <non-node line> — unsupported line
-- Line 81: <non-node line> — unsupported line
-- Line 82: <non-node line> — unsupported line
-- Line 83: <non-node line> — unsupported line
-- Line 84: <non-node line> — unsupported line
-- Line 85: <non-node line> — unsupported line
-- Line 86: <non-node line> — unsupported line
-- Line 87: <non-node line> — unsupported line
-- Line 88: <non-node line> — unsupported line
-- Line 89: <non-node line> — unsupported line
-- Line 90: <non-node line> — unsupported line
-- Line 91: <non-node line> — unsupported line
-- Line 92: <non-node line> — unsupported line
-- Line 93: <non-node line> — unsupported line
-- Line 94: <non-node line> — unsupported line
-- Line 95: <non-node line> — unsupported line
-- Line 99: <non-node line> — unsupported line
-- Line 100: <non-node line> — unsupported line
-- Line 101: <non-node line> — unsupported line
-- Line 102: <non-node line> — unsupported line
-- Line 103: <non-node line> — unsupported line
-- Line 104: <non-node line> — unsupported line
-- Line 105: <non-node line> — unsupported line
-- Line 106: <non-node line> — unsupported line
-- Line 107: <non-node line> — unsupported line
-- Line 108: <non-node line> — unsupported line
-- Line 109: <non-node line> — unsupported line
-- Line 110: <non-node line> — unsupported line
-- Line 111: <non-node line> — unsupported line
-- Line 112: <non-node line> — unsupported line
-- Line 113: <non-node line> — unsupported line
-- Line 114: <non-node line> — unsupported line
-- Line 115: <non-node line> — unsupported line
-- Line 116: <non-node line> — unsupported line
-- Line 117: <non-node line> — unsupported line
-- Line 118: <non-node line> — unsupported line
-- Line 119: <non-node line> — unsupported line
-- Line 120: <non-node line> — unsupported line
-- Line 121: <non-node line> — unsupported line
-- Line 122: <non-node line> — unsupported line
-- Line 123: <non-node line> — unsupported line
-- Line 124: <non-node line> — unsupported line
-- Line 125: <non-node line> — unsupported line
-- Line 126: <non-node line> — unsupported line
-- Line 127: <non-node line> — unsupported line
-- Line 128: <non-node line> — unsupported line
-- Line 129: <non-node line> — unsupported line
-- Line 130: <non-node line> — unsupported line
-- Line 131: <non-node line> — unsupported line
-- Line 134: <non-node line> — unsupported line
-- Line 135: <non-node line> — unsupported line
-- Line 136: <non-node line> — unsupported line
-- Line 137: <non-node line> — unsupported line
-- Line 138: <non-node line> — unsupported line
-- Line 140: <non-node line> — unsupported line
-- Line 141: <non-node line> — unsupported line
-- Line 142: <non-node line> — unsupported line
-- Line 143: <non-node line> — unsupported line
-- Line 144: <non-node line> — unsupported line
-- Line 145: <non-node line> — unsupported line
-- Line 146: <non-node line> — unsupported line
-- Line 147: <non-node line> — unsupported line
-- Line 148: <non-node line> — unsupported line
-- Line 149: <non-node line> — unsupported line
-- Line 150: <non-node line> — unsupported line
-- Line 151: <non-node line> — unsupported line
-- Line 152: <non-node line> — unsupported line
-- Line 153: <non-node line> — unsupported line
-- Line 154: <non-node line> — unsupported line
-- Line 155: <non-node line> — unsupported line
-- Line 156: <non-node line> — unsupported line
-- Line 157: <non-node line> — unsupported line
-- Line 158: <non-node line> — unsupported line
-- Line 159: <non-node line> — unsupported line
-- Line 160: <non-node line> — unsupported line
-- Line 161: <non-node line> — unsupported line
-- Line 162: <non-node line> — unsupported line
-- Line 163: <non-node line> — unsupported line
-- Line 164: <non-node line> — unsupported line
-- Line 165: <non-node line> — unsupported line
-- Line 166: <non-node line> — unsupported line
-- Line 167: <non-node line> — unsupported line
-- Line 168: <non-node line> — unsupported line
-- Line 169: <non-node line> — unsupported line
-- Line 170: <non-node line> — unsupported line
-- Line 171: <non-node line> — unsupported line
-- Line 172: <non-node line> — unsupported line
-- Line 173: <non-node line> — unsupported line
-- Line 174: <non-node line> — unsupported line
-- Line 188: <non-node line> — unsupported line
-- Line 189: <non-node line> — unsupported line
-- Line 190: <non-node line> — unsupported line
-- Line 191: <non-node line> — unsupported line
-- Line 192: <non-node line> — unsupported line
-- Line 193: <non-node line> — unsupported line
-- Line 194: <non-node line> — unsupported line
-- Line 195: <non-node line> — unsupported line
-- Line 206: <non-node line> — unsupported line
-- Line 216: <non-node line> — unsupported line
-- Line 217: <non-node line> — unsupported line
-- Line 218: <non-node line> — unsupported line
-- Line 219: <non-node line> — unsupported line
-- Line 220: <non-node line> — unsupported line
-- Line 221: <non-node line> — unsupported line
-- Line 222: <non-node line> — unsupported line
-- Line 223: <non-node line> — unsupported line
-- Line 224: <non-node line> — unsupported line
-- Line 225: <non-node line> — unsupported line
-- Line 226: <non-node line> — unsupported line
-- Line 227: <non-node line> — unsupported line
-- Line 228: <non-node line> — unsupported line
-- Line 229: <non-node line> — unsupported line
-- Line 230: <non-node line> — unsupported line
-- Line 231: <non-node line> — unsupported line
-- Line 232: <non-node line> — unsupported line
-- Line 233: <non-node line> — unsupported line
-- Line 234: <non-node line> — unsupported line
-- Line 235: <non-node line> — unsupported line
-- Line 236: <non-node line> — unsupported line
-- Line 237: <non-node line> — unsupported line
-- Line 238: <non-node line> — unsupported line
-- Line 239: <non-node line> — unsupported line
-- Line 240: <non-node line> — unsupported line
-- Line 241: <non-node line> — unsupported line
-- Line 242: <non-node line> — unsupported line
-- Line 243: <non-node line> — unsupported line
-- Line 244: <non-node line> — unsupported line
-- Line 245: <non-node line> — unsupported line
-- Line 246: <non-node line> — unsupported line
-- Line 247: <non-node line> — unsupported line
-- Line 248: <non-node line> — unsupported line
-- Line 249: <non-node line> — unsupported line
-- Line 250: <non-node line> — unsupported line
-- Line 251: <non-node line> — unsupported line
-- Line 252: <non-node line> — unsupported line
-- Line 253: <non-node line> — unsupported line
-- Line 254: <non-node line> — unsupported line
-- Line 255: <non-node line> — unsupported line
-- Line 256: <non-node line> — unsupported line
-- Line 257: <non-node line> — unsupported line
-- Line 258: <non-node line> — unsupported line
-- Line 259: <non-node line> — unsupported line
-- Line 260: <non-node line> — unsupported line
-- Line 261: <non-node line> — unsupported line
-- Line 262: <non-node line> — unsupported line
-- Line 263: <non-node line> — unsupported line
-- Line 264: <non-node line> — unsupported line
-- Line 265: <non-node line> — unsupported line
-- Line 266: <non-node line> — unsupported line
-- Line 267: <non-node line> — unsupported line
-- Line 268: <non-node line> — unsupported line
-- Line 269: <non-node line> — unsupported line
-- Line 270: <non-node line> — unsupported line
-- Line 271: <non-node line> — unsupported line
-- Line 272: <non-node line> — unsupported line
-- Line 273: <non-node line> — unsupported line
-- Line 274: <non-node line> — unsupported line
-- Line 275: <non-node line> — unsupported line
-- Line 276: <non-node line> — unsupported line
-- Line 277: <non-node line> — unsupported line
-- Line 278: <non-node line> — unsupported line
-- Line 279: <non-node line> — unsupported line
-- Line 280: <non-node line> — unsupported line
-- Line 281: <non-node line> — unsupported line
-- Line 282: <non-node line> — unsupported line
-- Line 283: <non-node line> — unsupported line
-- Line 284: <non-node line> — unsupported line
-- Line 285: <non-node line> — unsupported line
-- Line 286: <non-node line> — unsupported line
-- Line 287: <non-node line> — unsupported line
-- Line 288: <non-node line> — unsupported line
-- Line 289: <non-node line> — unsupported line
-- Line 290: <non-node line> — unsupported line
-- Line 291: <non-node line> — unsupported line
-- Line 292: <non-node line> — unsupported line
-- Line 293: <non-node line> — unsupported line
-- Line 294: <non-node line> — unsupported line
-- Line 295: <non-node line> — unsupported line
-- Line 296: <non-node line> — unsupported line
-- Line 297: <non-node line> — unsupported line
-- Line 298: <non-node line> — unsupported line
-- Line 299: <non-node line> — unsupported line
-- Line 300: <non-node line> — unsupported line
-- Line 301: <non-node line> — unsupported line
-- Line 302: <non-node line> — unsupported line
-- Line 303: <non-node line> — unsupported line
-- Line 304: <non-node line> — unsupported line
-- Line 305: <non-node line> — unsupported line
-- Line 306: <non-node line> — unsupported line
-- Line 307: <non-node line> — unsupported line
-- Line 308: <non-node line> — unsupported line
-- Line 309: <non-node line> — unsupported line
-- Line 310: <non-node line> — unsupported line
-- Line 311: <non-node line> — unsupported line
-- Line 312: <non-node line> — unsupported line
-- Line 313: <non-node line> — unsupported line
-- Line 314: <non-node line> — unsupported line
-- Line 315: <non-node line> — unsupported line
-- Line 316: <non-node line> — unsupported line
-- Line 317: <non-node line> — unsupported line
-- Line 318: <non-node line> — unsupported line
-- Line 319: <non-node line> — unsupported line
-- Line 320: <non-node line> — unsupported line
-- Line 321: <non-node line> — unsupported line
-- Line 322: <non-node line> — unsupported line
-- Line 323: <non-node line> — unsupported line
-- Line 324: <non-node line> — unsupported line
-- Line 325: <non-node line> — unsupported line
-- Line 326: <non-node line> — unsupported line
-- Line 327: <non-node line> — unsupported line
-- Line 328: <non-node line> — unsupported line
-- Line 329: <non-node line> — unsupported line
-- Line 330: <non-node line> — unsupported line
-- Line 331: <non-node line> — unsupported line
-- Line 333: <non-node line> — unsupported line
-- Line 334: <non-node line> — unsupported line
-- Line 335: <non-node line> — unsupported line
-- Line 336: <non-node line> — unsupported line
-- Line 337: <non-node line> — unsupported line
-- Line 338: <non-node line> — unsupported line
-- Line 339: <non-node line> — unsupported line
-- Line 340: <non-node line> — unsupported line
-- Line 341: <non-node line> — unsupported line
-- Line 342: <non-node line> — unsupported line
-- Line 343: <non-node line> — unsupported line
-- Line 344: <non-node line> — unsupported line
-- Line 345: <non-node line> — unsupported line
-- Line 346: <non-node line> — unsupported line
-- Line 347: <non-node line> — unsupported line
-- Line 348: <non-node line> — unsupported line
-- Line 349: <non-node line> — unsupported line
-- Line 350: <non-node line> — unsupported line
-- Line 351: <non-node line> — unsupported line
-- Line 352: <non-node line> — unsupported line
-- Line 353: <non-node line> — unsupported line
-- Line 354: <non-node line> — unsupported line
-- Line 355: <non-node line> — unsupported line
-- Line 356: <non-node line> — unsupported line
-- Line 357: <non-node line> — unsupported line
-- Line 358: <non-node line> — unsupported line
-- Line 359: <non-node line> — unsupported line
-- Line 360: <non-node line> — unsupported line
-- Line 361: <non-node line> — unsupported line
-- Line 362: <non-node line> — unsupported line
-- Line 363: <non-node line> — unsupported line
-- Line 364: <non-node line> — unsupported line
-- Line 365: <non-node line> — unsupported line
-- Line 366: <non-node line> — unsupported line
-- Line 368: <non-node line> — unsupported line
-- Line 371: <non-node line> — unsupported line
-- Line 372: <non-node line> — unsupported line
-- Line 373: <non-node line> — unsupported line
-- Line 374: <non-node line> — unsupported line
-- Line 375: <non-node line> — unsupported line
-- Line 376: <non-node line> — unsupported line
-- Line 377: <non-node line> — unsupported line
-- Line 378: <non-node line> — unsupported line
-- Line 379: <non-node line> — unsupported line
-- Line 380: <non-node line> — unsupported line
-- Line 381: <non-node line> — unsupported line
-- Line 382: <non-node line> — unsupported line
-- Line 383: <non-node line> — unsupported line
-- Line 384: <non-node line> — unsupported line
-- Line 385: <non-node line> — unsupported line
+## Результаты по странам
 
-## Security notes
+| Страна | Прошло VPN-тест | Успешный ping | Ping не измерен | Лучший ping |
+|---|---:|---:|---:|---:|
+| Нидерланды | 26 | 26 | 0 | 399.8 ms |
+| Германия | 30 | 30 | 0 | 431.7 ms |
+| Финляндия | 1 | 1 | 0 | 485.7 ms |
+| США | 149 | 149 | 0 | 30.3 ms |
+| Австралия | 1 | 1 | 0 | 819.5 ms |
+| Австрия | 9 | 9 | 0 | 504.7 ms |
+| Бельгия | 13 | 13 | 0 | 422.6 ms |
+| Босния и Герцеговина | 1 | 1 | 0 | 2382.6 ms |
+| Бразилия | 3 | 3 | 0 | 440.3 ms |
+| Великобритания | 28 | 28 | 0 | 260.7 ms |
+| Венгрия | 1 | 1 | 0 | 572.3 ms |
+| Гонконг | 7 | 7 | 0 | 428.5 ms |
+| Греция | 1 | 1 | 0 | 666.2 ms |
+| Дания | 1 | 1 | 0 | 534.7 ms |
+| Египет | 3 | 3 | 0 | 428.1 ms |
+| Индия | 1 | 1 | 0 | 794.4 ms |
+| Индонезия | 1 | 1 | 0 | 2190.3 ms |
+| Ирландия | 4 | 4 | 0 | 235.0 ms |
+| Испания | 4 | 4 | 0 | 505.8 ms |
+| Италия | 7 | 7 | 0 | 497.2 ms |
+| Канада | 36 | 36 | 0 | 83.7 ms |
+| Колумбия | 1 | 1 | 0 | 396.2 ms |
+| Латвия | 2 | 2 | 0 | 445.0 ms |
+| Литва | 2 | 2 | 0 | 451.4 ms |
+| Люксембург | 4 | 4 | 0 | 447.6 ms |
+| Молдова | 1 | 1 | 0 | 440.8 ms |
+| Непал | 1 | 1 | 0 | 792.9 ms |
+| Норвегия | 1 | 1 | 0 | 556.0 ms |
+| Польша | 3 | 3 | 0 | 490.5 ms |
+| Португалия | 2 | 2 | 0 | 779.0 ms |
+| Россия | 7 | 7 | 0 | 884.6 ms |
+| Румыния | 2 | 2 | 0 | 581.8 ms |
+| Сербия | 1 | 1 | 0 | 454.0 ms |
+| Сингапур | 29 | 29 | 0 | 787.2 ms |
+| Словакия | 3 | 3 | 0 | 521.5 ms |
+| Таджикистан | 3 | 3 | 0 | 431.0 ms |
+| Таиланд | 1 | 1 | 0 | 798.3 ms |
+| Тайвань | 3 | 3 | 0 | 540.0 ms |
+| Турция | 2 | 2 | 0 | 623.6 ms |
+| Филиппины | 1 | 1 | 0 | 794.8 ms |
+| Франция | 8 | 8 | 0 | 407.7 ms |
+| Хорватия | 1 | 1 | 0 | 527.5 ms |
+| Швейцария | 5 | 5 | 0 | 464.7 ms |
+| Швеция | 8 | 8 | 0 | 511.0 ms |
+| Шри-Ланка | 1 | 1 | 0 | 797.0 ms |
+| Эстония | 3 | 3 | 0 | 262.4 ms |
+| ЮАР | 1 | 1 | 0 | 1096.0 ms |
 
-- Credentials are never printed; identifiers are masked.
-- A token= query in path is reported and excluded from the generated file.
-- mimic-vpn.txt is read-only and is never overwritten.
-- No latency, exit-IP, country, or availability test is performed.
+## Источники
+
+| Источник | Получено ссылок | Уникальных конфигов | Проверено | Прошло | Не прошло |
+|---|---:|---:|---:|---:|---:|
+| Wepogp-1 | 2 | 1 | 0 | 0 | 0 |
+| VlessForU | 496 | 496 | 463 | 392 | 71 |
+| Wepogp-2 | 0 | 0 | 0 | 0 | 0 |
+| FreeVPN-Cracks | 84 | 42 | 32 | 23 | 9 |
+
+## Методика
+
+- VPN-проверка выполняется через отдельный Xray/SOCKS-туннель.
+- Успех подтверждается несколькими HTTPS-проверками и отличием exit IP от прямого IP runner.
+- Ping — две HTTPS GET-проверки; сохраняется лучший успешный результат.
+- Ping не является тестом пропускной способности или стабильности на длительном интервале.
+- Страна определяется по метке источника или геолокации IP хоста; это не гарантия физического расположения.
+
+## Состояние источников
+
+- Wepogp-1: получен
+- VlessForU: получен
+- Wepogp-2: ошибка загрузки/разбора
+- FreeVPN-Cracks: получен
