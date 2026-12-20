@@ -1,66 +1,36 @@
-# MIMIC-VPN — отчёт проверки
+# MIMIC-VPN static validation report
 
-Обновлено (UTC): 2026-12-20 01:01:06
+> Syntax validation only. No proxy was contacted; entries are NOT confirmed working.
 
-> В отчёте нет VPN-ссылок, паролей, UUID или IP-адресов серверов.
+## Summary
 
-## Итоги
+- Input lines: 126
+- Candidate VLESS/Trojan nodes: 119
+- Duplicates: 9
+- Invalid/unsupported lines: 4
+- Excluded due to token in path: 0
+- Syntax-valid entries written: 110
+- Service lines preserved: 3
 
-- Уникальных полученных конфигов: 231
-- С определённой страной и отправлено на VPN-тест: 230
-- Прошло проверку туннеля: 123
-- Не прошло проверку туннеля: 107
-- Неподдерживаемые протоколы/транспорты: 0
-- Страна не определена: 1
-- Серверов опубликовано: 123
+## Rejected entries
 
-## Результаты по странам
+- Line 56: vless://1afb…@13.143.141.78:11443 — TLS without explicit type
+- Line 57: vless://2917…@165.231.99.26:8443 — TLS without explicit type
+- Line 101: vless://34d1…@103.246.248.8:443 — TLS without explicit type
+- Line 123: vless://7a62…@143.246.199.35:443 — TLS without explicit type
+- Line 32: vless://5d5b…@89.58.51.230:443 — duplicate (fp ignored)
+- Line 52: vless://11b8…@5.231.240.131:2087 — duplicate (fp ignored)
+- Line 54: vless://11b8…@5.231.240.131:8443 — duplicate (fp ignored)
+- Line 63: vless://5d5b…@188.95.52.5:30004 — duplicate (fp ignored)
+- Line 65: vless://5d5b…@213.152.171.12:30001 — duplicate (fp ignored)
+- Line 67: vless://5d5b…@48.103.157.91:443 — duplicate (fp ignored)
+- Line 77: vless://5d5b…@85.137.56.154:443 — duplicate (fp ignored)
+- Line 95: vless://86fc…@91.132.190.191:443 — duplicate (fp ignored)
+- Line 108: vless://652c…@149.88.107.38:8443 — duplicate (fp ignored)
 
-| Страна | Прошло VPN-тест | Успешный ping | Ping не измерен | Лучший ping |
-|---|---:|---:|---:|---:|
-| Нидерланды | 35 | 35 | 0 | 196.3 ms |
-| Германия | 12 | 11 | 1 | 370.1 ms |
-| Финляндия | 4 | 4 | 0 | 445.8 ms |
-| США | 8 | 8 | 0 | 41.6 ms |
-| Босния и Герцеговина | 1 | 1 | 0 | 822.5 ms |
-| Бразилия | 1 | 1 | 0 | 383.6 ms |
-| Великобритания | 1 | 1 | 0 | 208.9 ms |
-| Гонконг | 4 | 4 | 0 | 376.0 ms |
-| Греция | 1 | 1 | 0 | 568.5 ms |
-| Израиль | 2 | 2 | 0 | 621.1 ms |
-| Индонезия | 1 | 1 | 0 | 387.3 ms |
-| Испания | 1 | 1 | 0 | 586.3 ms |
-| Италия | 11 | 11 | 0 | 441.6 ms |
-| Литва | 1 | 1 | 0 | 605.4 ms |
-| Польша | 1 | 1 | 0 | 448.8 ms |
-| Россия | 16 | 15 | 1 | 382.0 ms |
-| Сингапур | 3 | 3 | 0 | 1248.9 ms |
-| Франция | 3 | 3 | 0 | 480.6 ms |
-| Швейцария | 4 | 4 | 0 | 425.1 ms |
-| Швеция | 8 | 8 | 0 | 215.1 ms |
-| Эстония | 4 | 3 | 1 | 515.9 ms |
-| Южная Корея | 1 | 1 | 0 | 1339.1 ms |
+## Security notes
 
-## Источники
-
-| Источник | Получено ссылок | Уникальных конфигов | Проверено | Прошло | Не прошло |
-|---|---:|---:|---:|---:|---:|
-| Wepogp-1 | 2 | 1 | 0 | 0 | 0 |
-| VlessForU | 183 | 183 | 162 | 76 | 86 |
-| Wepogp-2 | 0 | 0 | 0 | 0 | 0 |
-| FreeVPN-Cracks | 94 | 47 | 36 | 32 | 4 |
-
-## Методика
-
-- VPN-проверка выполняется через отдельный Xray/SOCKS-туннель.
-- Успех подтверждается несколькими HTTPS-проверками и отличием exit IP от прямого IP runner.
-- Ping — две HTTPS GET-проверки; сохраняется лучший успешный результат.
-- Ping не является тестом пропускной способности или стабильности на длительном интервале.
-- Страна определяется по метке источника или геолокации IP хоста; это не гарантия физического расположения.
-
-## Состояние источников
-
-- Wepogp-1: получен
-- VlessForU: получен
-- Wepogp-2: ошибка загрузки/разбора
-- FreeVPN-Cracks: получен
+- Credentials are never printed; identifiers are masked.
+- A token= query in path is reported and excluded from the generated file.
+- mimic-vpn.txt is read-only and is never overwritten.
+- No latency, exit-IP, country, or availability test is performed.
