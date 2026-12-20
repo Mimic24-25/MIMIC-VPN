@@ -1,57 +1,26 @@
-# MIMIC-VPN — отчёт проверки
+# MIMIC-VPN static validation report
 
-Обновлено (UTC): 2026-12-20 18:25:02
+> Syntax validation only. No proxy was contacted; entries are NOT confirmed working.
 
-> В отчёте нет VPN-ссылок, паролей, UUID или IP-адресов серверов.
+## Summary
 
-## Итоги
+- Input lines: 43
+- Candidate VLESS/Trojan nodes: 40
+- Duplicates: 3
+- Invalid/unsupported lines: 0
+- Excluded due to token in path: 0
+- Syntax-valid entries written: 37
+- Service lines preserved: 3
 
-- Уникальных полученных конфигов: 156
-- С определённой страной и отправлено на VPN-тест: 155
-- Прошло проверку туннеля: 40
-- Не прошло проверку туннеля: 115
-- Неподдерживаемые протоколы/транспорты: 0
-- Страна не определена: 1
-- Серверов опубликовано: 40
+## Rejected entries
 
-## Результаты по странам
+- Line 21: vless://11b8…@5.231.240.131:2087 — duplicate (fp ignored)
+- Line 23: vless://11b8…@5.231.240.131:8443 — duplicate (fp ignored)
+- Line 39: vless://652c…@149.88.107.38:8443 — duplicate (fp ignored)
 
-| Страна | Прошло VPN-тест | Успешный ping | Ping не измерен | Лучший ping |
-|---|---:|---:|---:|---:|
-| Нидерланды | 9 | 8 | 1 | 375.9 ms |
-| Германия | 2 | 2 | 0 | 559.6 ms |
-| Финляндия | 2 | 2 | 0 | 704.3 ms |
-| США | 5 | 5 | 0 | 265.9 ms |
-| Гонконг | 1 | 1 | 0 | 887.0 ms |
-| Италия | 3 | 3 | 0 | 433.9 ms |
-| Латвия | 1 | 1 | 0 | 692.1 ms |
-| Польша | 1 | 1 | 0 | 1085.7 ms |
-| Россия | 6 | 5 | 1 | 500.7 ms |
-| Сингапур | 4 | 4 | 0 | 1290.4 ms |
-| Франция | 3 | 3 | 0 | 482.1 ms |
-| Швейцария | 2 | 2 | 0 | 387.2 ms |
-| Южная Корея | 1 | 1 | 0 | 1442.0 ms |
+## Security notes
 
-## Источники
-
-| Источник | Получено ссылок | Уникальных конфигов | Проверено | Прошло | Не прошло |
-|---|---:|---:|---:|---:|---:|
-| Wepogp-1 | 2 | 1 | 0 | 0 | 0 |
-| VlessForU | 113 | 113 | 99 | 21 | 78 |
-| Wepogp-2 | 0 | 0 | 0 | 0 | 0 |
-| FreeVPN-Cracks | 84 | 42 | 31 | 18 | 13 |
-
-## Методика
-
-- VPN-проверка выполняется через отдельный Xray/SOCKS-туннель.
-- Успех подтверждается несколькими HTTPS-проверками и отличием exit IP от прямого IP runner.
-- Ping — две HTTPS GET-проверки; сохраняется лучший успешный результат.
-- Ping не является тестом пропускной способности или стабильности на длительном интервале.
-- Страна определяется по метке источника или геолокации IP хоста; это не гарантия физического расположения.
-
-## Состояние источников
-
-- Wepogp-1: получен
-- VlessForU: получен
-- Wepogp-2: ошибка загрузки/разбора
-- FreeVPN-Cracks: получен
+- Credentials are never printed; identifiers are masked.
+- A token= query in path is reported and excluded from the generated file.
+- mimic-vpn.txt is read-only and is never overwritten.
+- No latency, exit-IP, country, or availability test is performed.
