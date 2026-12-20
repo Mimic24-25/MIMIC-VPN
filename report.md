@@ -1,62 +1,32 @@
-# MIMIC-VPN — отчёт проверки
+# MIMIC-VPN static validation report
 
-Обновлено (UTC): 2026-12-20 06:24:52
+> Syntax validation only. No proxy was contacted; entries are NOT confirmed working.
 
-> В отчёте нет VPN-ссылок, паролей, UUID или IP-адресов серверов.
+## Summary
 
-## Итоги
+- Input lines: 142
+- Candidate VLESS/Trojan nodes: 136
+- Duplicates: 6
+- Invalid/unsupported lines: 3
+- Excluded due to token in path: 0
+- Syntax-valid entries written: 130
+- Service lines preserved: 3
 
-- Уникальных полученных конфигов: 268
-- С определённой страной и отправлено на VPN-тест: 267
-- Прошло проверку туннеля: 139
-- Не прошло проверку туннеля: 128
-- Неподдерживаемые протоколы/транспорты: 0
-- Страна не определена: 1
-- Серверов опубликовано: 139
+## Rejected entries
 
-## Результаты по странам
+- Line 47: vless://514e…@13.143.141.142:15443 — TLS without explicit type
+- Line 74: vless://58d7…@193.42.127.83:8443 — TLS without explicit type
+- Line 90: vless://ecf6…@168.113.187.116:443 — TLS without explicit type
+- Line 38: vless://11b8…@5.231.240.131:2087 — duplicate (fp ignored)
+- Line 40: vless://11b8…@5.231.240.131:8443 — duplicate (fp ignored)
+- Line 92: vless://f3f8…@168.113.180.115:2096 — duplicate (fp ignored)
+- Line 94: vless://f3f8…@46.243.233.231:2096 — duplicate (fp ignored)
+- Line 95: vless://f3f8…@94.250.254.198:2096 — duplicate (fp ignored)
+- Line 132: vless://652c…@149.88.107.38:8443 — duplicate (fp ignored)
 
-| Страна | Прошло VPN-тест | Успешный ping | Ping не измерен | Лучший ping |
-|---|---:|---:|---:|---:|
-| Нидерланды | 31 | 31 | 0 | 254.6 ms |
-| Германия | 8 | 8 | 0 | 543.3 ms |
-| Финляндия | 8 | 8 | 0 | 576.7 ms |
-| США | 25 | 25 | 0 | 143.8 ms |
-| Австрия | 2 | 2 | 0 | 793.2 ms |
-| Албания | 1 | 1 | 0 | 372.2 ms |
-| Босния и Герцеговина | 1 | 1 | 0 | 998.2 ms |
-| Бразилия | 1 | 1 | 0 | 498.8 ms |
-| Гонконг | 4 | 3 | 1 | 699.2 ms |
-| Италия | 3 | 2 | 1 | 693.9 ms |
-| Литва | 3 | 3 | 0 | 648.6 ms |
-| Польша | 4 | 4 | 0 | 577.2 ms |
-| Россия | 27 | 27 | 0 | 410.8 ms |
-| Сингапур | 14 | 14 | 0 | 1094.9 ms |
-| Франция | 3 | 3 | 0 | 635.4 ms |
-| Швейцария | 1 | 1 | 0 | 618.2 ms |
-| Швеция | 2 | 2 | 0 | 1171.7 ms |
-| Эстония | 1 | 1 | 0 | 605.5 ms |
+## Security notes
 
-## Источники
-
-| Источник | Получено ссылок | Уникальных конфигов | Проверено | Прошло | Не прошло |
-|---|---:|---:|---:|---:|---:|
-| Wepogp-1 | 2 | 1 | 0 | 0 | 0 |
-| VlessForU | 213 | 213 | 198 | 97 | 101 |
-| Wepogp-2 | 0 | 0 | 0 | 0 | 0 |
-| FreeVPN-Cracks | 108 | 54 | 43 | 33 | 10 |
-
-## Методика
-
-- VPN-проверка выполняется через отдельный Xray/SOCKS-туннель.
-- Успех подтверждается несколькими HTTPS-проверками и отличием exit IP от прямого IP runner.
-- Ping — две HTTPS GET-проверки; сохраняется лучший успешный результат.
-- Ping не является тестом пропускной способности или стабильности на длительном интервале.
-- Страна определяется по метке источника или геолокации IP хоста; это не гарантия физического расположения.
-
-## Состояние источников
-
-- Wepogp-1: получен
-- VlessForU: получен
-- Wepogp-2: ошибка загрузки/разбора
-- FreeVPN-Cracks: получен
+- Credentials are never printed; identifiers are masked.
+- A token= query in path is reported and excluded from the generated file.
+- mimic-vpn.txt is read-only and is never overwritten.
+- No latency, exit-IP, country, or availability test is performed.
