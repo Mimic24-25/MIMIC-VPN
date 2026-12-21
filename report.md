@@ -1,25 +1,61 @@
-# MIMIC-VPN static validation report
+# MIMIC-VPN — отчёт проверки
 
-> Syntax validation only. No proxy was contacted; entries are NOT confirmed working.
+Обновлено (UTC): 2026-12-21 19:00:05
 
-## Summary
+> В отчёте нет VPN-ссылок, паролей, UUID или IP-адресов серверов.
 
-- Input lines: 61
-- Candidate VLESS/Trojan nodes: 58
-- Duplicates: 2
-- Invalid/unsupported lines: 0
-- Excluded due to token in path: 0
-- Syntax-valid entries written: 56
-- Service lines preserved: 3
+## Итоги
 
-## Rejected entries
+- Уникальных полученных конфигов: 218
+- С определённой страной и отправлено на VPN-тест: 217
+- Прошло проверку туннеля: 96
+- Не прошло проверку туннеля: 121
+- Неподдерживаемые протоколы/транспорты: 0
+- Страна не определена: 1
+- Серверов опубликовано: 96
 
-- Line 54: vless://652c…@66.163.125.120:8443 — duplicate (fp ignored)
-- Line 57: vless://652c…@149.88.107.38:8443 — duplicate (fp ignored)
+## Результаты по странам
 
-## Security notes
+| Страна | Прошло VPN-тест | Успешный ping | Ping не измерен | Лучший ping |
+|---|---:|---:|---:|---:|
+| Нидерланды | 10 | 10 | 0 | 236.7 ms |
+| Германия | 5 | 5 | 0 | 588.8 ms |
+| Финляндия | 1 | 1 | 0 | 3264.5 ms |
+| США | 10 | 10 | 0 | 120.6 ms |
+| Италия | 5 | 5 | 0 | 656.7 ms |
+| Казахстан | 1 | 1 | 0 | 1210.8 ms |
+| Литва | 2 | 2 | 0 | 641.2 ms |
+| Малайзия | 1 | 1 | 0 | 3210.1 ms |
+| Польша | 3 | 3 | 0 | 572.9 ms |
+| Россия | 15 | 12 | 3 | 675.7 ms |
+| Сингапур | 5 | 5 | 0 | 1154.3 ms |
+| Турция | 1 | 1 | 0 | 2036.0 ms |
+| Франция | 29 | 29 | 0 | 546.6 ms |
+| Швейцария | 1 | 1 | 0 | 540.2 ms |
+| Швеция | 3 | 3 | 0 | 517.4 ms |
+| Эстония | 3 | 3 | 0 | 290.0 ms |
+| Южная Корея | 1 | 1 | 0 | 1259.8 ms |
 
-- Credentials are never printed; identifiers are masked.
-- A token= query in path is reported and excluded from the generated file.
-- mimic-vpn.txt is read-only and is never overwritten.
-- No latency, exit-IP, country, or availability test is performed.
+## Источники
+
+| Источник | Получено ссылок | Уникальных конфигов | Проверено | Прошло | Не прошло |
+|---|---:|---:|---:|---:|---:|
+| Wepogp-1 | 2 | 1 | 0 | 0 | 0 |
+| VlessForU | 170 | 170 | 154 | 71 | 83 |
+| Wepogp-2 | 0 | 0 | 0 | 0 | 0 |
+| FreeVPN-Cracks | 94 | 47 | 37 | 22 | 15 |
+
+## Методика
+
+- VPN-проверка выполняется через отдельный Xray/SOCKS-туннель.
+- Успех подтверждается несколькими HTTPS-проверками и отличием exit IP от прямого IP runner.
+- Ping — две HTTPS GET-проверки; сохраняется лучший успешный результат.
+- Ping не является тестом пропускной способности или стабильности на длительном интервале.
+- Страна определяется по метке источника или геолокации IP хоста; это не гарантия физического расположения.
+
+## Состояние источников
+
+- Wepogp-1: получен
+- VlessForU: получен
+- Wepogp-2: ошибка загрузки/разбора
+- FreeVPN-Cracks: получен
